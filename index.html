@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EliteTask | Productivity Dashboard</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+  </head>
+  <body data-theme="light">
+    <div class="app-container">
+      <aside class="sidebar">
+        <div class="logo">OrganizeIt</div>
+        <div class="streak-card">
+          <i data-lucide="zap" class="streak-icon"></i>
+          <div class="streak-info">
+            <span id="streakDays">0 Day Streak</span>
+            <small>Keep it up!</small>
+          </div>
+        </div>
+        <nav class="nav-menu">
+          <button class="nav-btn active" data-filter="all">
+            <i data-lucide="layers"></i> All Tasks
+          </button>
+          <button class="nav-btn" data-filter="today">
+            <i data-lucide="calendar"></i> Today
+          </button>
+          <button class="nav-btn" data-filter="upcoming">
+            <i data-lucide="clock"></i> Upcoming
+          </button>
+          <button class="nav-btn" data-filter="completed">
+            <i data-lucide="check-circle"></i> Completed
+          </button>
+        </nav>
+      </aside>
+
+      <main class="workspace">
+        <header class="top-bar">
+          <div class="search-container">
+            <div class="search-wrapper" id="searchWrapper">
+              <i data-lucide="search" class="search-icon"></i>
+              <input
+                type="text"
+                id="searchInput"
+                placeholder="Search your tasks..."
+                autocomplete="off"
+              />
+              <button id="clearSearch" class="clear-btn hidden">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+            <div id="searchCount" class="search-status"></div>
+          </div>
+
+          <div class="header-actions">
+            <button id="themeToggle" class="icon-btn">
+              <i data-lucide="moon"></i>
+            </button>
+          </div>
+        </header>
+
+        <section class="motivation-zone">
+          <h2 id="greeting">Good Morning!</h2>
+          <div class="progress-container">
+            <div class="progress-text">
+              <span id="progressMsg">Leveling up...</span>
+              <span id="progressPercent">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="progressFill"></div>
+            </div>
+          </div>
+        </section>
+
+        <div class="input-card">
+          <div class="input-row">
+            <input
+              type="text"
+              id="taskInput"
+              placeholder="What's your next win?"
+            />
+            <input type="date" id="dateInput" />
+            <select id="priorityInput">
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low" selected>Low</option>
+            </select>
+            <button id="addTaskBtn">Add Task</button>
+          </div>
+        </div>
+
+        <div id="taskList" class="task-list"></div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden">
+      <span id="toastMsg">Task deleted</span>
+      <button onclick="undoDelete()">Undo</button>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
